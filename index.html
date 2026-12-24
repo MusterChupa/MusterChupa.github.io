@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LolliPop Launcher 1.3.4 — скачать</title>
+<meta name="description" content="LolliPop Launcher — лаунчер Minecraft: сборки, моды и шейдеры, друзья, пати, чат, магазин. Установщик для Windows 10/11.">
+<style>
+:root{--bg:#080b11;--panel:#0e1520;--panel2:#121b28;--line:#1a2432;--line2:#22303f;
+--txt:#eaf0fb;--mut:#8494ab;--dim:#5d6b80;--acc:#3d7eff;--acc2:#6ba0ff;--green:#2ecc71;--coin:#ffc13d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);overflow-x:hidden;
+font:16px/1.6 "Segoe UI",Inter,Roboto,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1150px;margin:0 auto;padding:0 24px}
+.fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;display:block;border-radius:50%;filter:blur(70px)}
+.fx i:nth-child(1){width:760px;height:520px;left:50%;top:-250px;transform:translateX(-50%);background:radial-gradient(circle,#2b6bff55,transparent 62%)}
+.fx i:nth-child(2){width:520px;height:420px;right:-140px;top:160px;background:radial-gradient(circle,#7c4dff40,transparent 64%)}
+.fx:after{content:"";position:absolute;inset:0;
+background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);
+background-size:44px 44px;mask-image:radial-gradient(900px 600px at 50% 0,#000 25%,transparent 78%)}
+header,main,footer{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);
+background:rgba(8,11,17,.72);backdrop-filter:blur(14px)}
+.bar{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.8px;font-size:15px;color:var(--txt)}
+.vchip{font:700 11px/1 inherit;color:#b7c9e6;border:1px solid var(--line2);border-radius:7px;padding:4px 8px;background:var(--panel2)}
+.grow{flex:1}
+.nav{display:flex;gap:18px;font-size:13.5px}
+.nav a{color:var(--mut)}.nav a:hover{color:var(--txt);text-decoration:none}
+.tg{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);border-radius:9px;
+padding:8px 12px;color:#cfe0ff!important;background:var(--panel2);font:600 13px/1 inherit}
+.tg:hover{border-color:#2d5591;text-decoration:none!important}
+.hero{padding:62px 0 0}
+.grid{display:grid;grid-template-columns:1.02fr 1fr;gap:44px;align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 inherit;color:#9fb6dc;
+border:1px solid #3d7eff59;background:#3d7eff1a;border-radius:99px;padding:7px 12px;margin-bottom:20px}
+.kick b{color:#dbe7ff}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+h1{margin:0 0 16px;font-size:52px;line-height:1.04;letter-spacing:-1.4px;font-weight:800}
+h1 .g{background:linear-gradient(96deg,#8fb8ff,#4a86ff 46%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0 0 26px;color:#a4b3c9;font-size:16.5px;max-width:490px}
+.dl{position:relative;border:1px solid var(--line2);border-radius:16px;padding:16px;max-width:520px;
+background:linear-gradient(180deg,#162030eb,#0d131ceb);box-shadow:0 30px 70px -40px #000}
+.filerow{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.exe{width:44px;height:44px;flex:0 0 auto;border-radius:11px;display:flex;align-items:center;justify-content:center;
+font:800 12px/1 inherit;color:#cfe0ff;background:#3d7eff24;border:1px solid #3d7eff61}
+.filerow .nm{font-weight:700;font-size:14.5px}
+.filerow .sub{font-size:12px;color:var(--dim);margin-top:3px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:60px;border:0;border-radius:12px;
+cursor:pointer;background:linear-gradient(180deg,#5b93ff,#2f6dff);color:#fff;font:800 16.5px/1 inherit;letter-spacing:.6px;
+box-shadow:0 18px 40px -20px #3d7eff,inset 0 1px 0 #ffffff47;transition:filter .18s,transform .12s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
+.btn.done{background:linear-gradient(180deg,#35d47c,#22a862)}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.badge{font:600 11.5px/1 inherit;color:var(--mut);border:1px solid var(--line2);background:var(--panel2);
+border-radius:7px;padding:6px 9px}
+.badge b{color:var(--txt)}
+.sha{display:flex;align-items:center;gap:8px;margin-top:11px}
+.sha code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:11px ui-monospace,Consolas,monospace;
+background:#0a1119;border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:#7d8ea6}
+.sha button{border:1px solid var(--line2);background:var(--panel2);color:var(--mut);
+border-radius:6px;padding:6px 9px;font:600 11px/1 inherit;cursor:pointer}
+.state{display:none;margin-top:12px;border-radius:10px;padding:11px 13px;font-size:12.5px;
+background:#2ecc7117;border:1px solid #2ecc7157;color:#b9f0cf;align-items:center;gap:9px}
+.state.on{display:flex}
+.mirror{margin-top:10px;font-size:11.5px;color:var(--dim)}
+.win{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--panel);
+box-shadow:0 44px 90px -46px #000,0 0 0 1px #ffffff08 inset}
+.win .tb{display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;background:#0c1119;border-bottom:1px solid var(--line)}
+.win .tb i{width:9px;height:9px;border-radius:50%;background:#26313f}
+.win .tb span{margin-left:8px;font:600 10.5px/1 inherit;color:#4d5b70;letter-spacing:.6px}
+.win .bd{display:grid;grid-template-columns:44px 1fr;min-height:300px}
+.win .side{border-right:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.win .side u{width:20px;height:20px;border-radius:6px;background:#16202e;display:block}
+.win .side u.on{background:#1d3a68;box-shadow:0 0 0 1px #3d7eff66 inset}
+.win .main2{padding:14px 16px}
+.win .h{font-size:13px;font-weight:700;margin-bottom:2px}
+.win .s{font-size:10.5px;color:var(--dim);margin-bottom:12px}
+.wallet{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;
+padding:9px 11px;font-size:11px;color:var(--mut);margin-bottom:14px;background:#0e1622}
+.wallet b{color:var(--coin)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pc{border:1px solid var(--line);border-radius:9px;padding:9px;background:#101a26}
+.pc.cur{border-color:#3d7eff7a;background:#12203a}
+.pc .t{font-size:10.5px;font-weight:700;margin-bottom:1px}
+.pc .pr{font-size:15px;font-weight:800;color:var(--txt);margin-bottom:7px}
+.pc .l{display:flex;justify-content:space-between;font-size:9px;color:var(--dim);padding:2px 0}
+.pc .l b{color:#9db0c8}
+.pc .bt{margin-top:8px;height:18px;border-radius:5px;background:#1d4f9e;color:#cfe0ff;
+font:700 8.5px/18px inherit;text-align:center}
+.strip{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;margin-top:54px;padding:16px 0;
+border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+.strip span{display:inline-flex;align-items:center;gap:7px}
+section{padding:60px 0 0}
+h2{margin:0 0 20px;font-size:25px;letter-spacing:-.6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.c{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel2),var(--panel));padding:18px}
+.c .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+background:#3d7eff21;border:1px solid #3d7eff4d;color:#a8c6ff;margin-bottom:12px}
+.c b{display:block;font-size:14px;margin-bottom:5px}
+.c p{margin:0;font-size:12.5px;color:var(--dim)}
+.news{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+.nlist{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.nrow{display:flex;gap:13px;padding:15px 17px;border-bottom:1px solid var(--line)}
+.nrow:last-child{border-bottom:0}
+.tag{flex:0 0 auto;font:700 10.5px/1 inherit;color:#a8c6ff;background:#3d7eff24;border:1px solid #3d7eff52;
+border-radius:6px;padding:5px 7px;height:fit-content}
+.nrow b{display:block;font-size:13.5px;margin-bottom:3px}
+.nrow p{margin:0;font-size:12.5px;color:var(--dim)}
+.plan{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel2),var(--panel));padding:17px}
+.plan h3{margin:0 0 12px;font-size:11px;letter-spacing:.6px;color:var(--mut);text-transform:uppercase}
+.prow{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px dashed #1a2432}
+.prow:last-of-type{border-bottom:0}
+.prow span{color:var(--dim)}
+.prow b{color:var(--coin);font-weight:700}
+footer{margin-top:70px;border-top:1px solid var(--line)}
+.foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:22px 0;font-size:12.5px;color:var(--dim)}
+@media(max-width:980px){.grid{grid-template-columns:1fr;gap:34px}h1{font-size:39px}
+.cards{grid-template-columns:1fr 1fr}.news{grid-template-columns:1fr}.nav{display:none}}
+@media(max-width:640px){h1{font-size:31px}.cards{grid-template-columns:1fr}.hero{padding:40px 0 0}
+.lead{font-size:15px}section{padding:44px 0 0}h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="fx"><i></i><i></i></div>
+
+<header><div class="wrap bar">
+  <a class="brand" href="#">
+    <svg width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="7" y="1" width="2" height="4" fill="#8494ab"/><rect x="5" y="5" width="6" height="2" fill="#3d7eff"/>
+      <rect x="3" y="7" width="10" height="2" fill="#3d7eff"/><rect x="4" y="9" width="8" height="2" fill="#6ba0ff"/>
+      <rect x="5" y="11" width="6" height="2" fill="#a78bfa"/><rect x="7" y="13" width="2" height="2" fill="#a78bfa"/>
+    </svg>LOLLIPOP</a>
+  <span class="vchip">v1.3.4</span>
+  <div class="grow"></div>
+  <nav class="nav"><a href="#f">Возможности</a><a href="#n">Что нового</a><a href="#p">Тарифы</a></nav>
+  <a class="tg" href="https://t.me/lollipop_launch" target="_blank" rel="noopener">@lollipop_launch</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero"><div class="grid">
+    <div>
+      <div class="kick"><span class="dot"></span> Установщик для Windows 10 / 11 · <b>x64</b></div>
+      <h1>Лаунчер, который<br><span class="g">не мешает играть</span></h1>
+      <p class="lead">Свои сборки, каталог модов и шейдеров, друзья, пати, чат и магазин — в одном окне.</p>
+
+      <div class="dl">
+        <div class="filerow">
+          <div class="exe">EXE</div>
+          <div>
+            <div class="nm">LolliPop-Setup-1.3.4.exe</div>
+            <div class="sub">78,2 МБ · установщик, не portable · выбор папки и ярлык</div>
+          </div>
+        </div>
+
+        <a class="btn" id="dl"
+           href="https://github.com/MusterChupa/LolliPop/releases/download/v1.3.4/Lollipop-Setup-1.3.4.exe"
+           download="Lollipop-Setup-1.3.4.exe">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 20h16"/></svg>
+          <span id="lbl">СКАЧАТЬ</span>
+        </a>
+
+        <div class="state" id="st">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+          <span>Загрузка началась — файл качается в браузере</span>
+        </div>
+
+        <div class="meta">
+          <span class="badge"><b>Windows</b> 10 / 11</span>
+          <span class="badge"><b>x64</b></span>
+          <span class="badge"><b>v1.3.4</b></span>
+          <span class="badge">SHA-256 проверен</span>
+        </div>
+
+        <div class="sha">
+          <code id="sha">1bd678852dc057c3181af3edefb0e445ceedea638480f48d75e43aa402e59719</code>
+          <button id="copy" type="button">копировать</button>
+        </div>
+
+        <div class="mirror">Не качается? <a href="https://gofile.io/d/WOOXc0ue" target="_blank" rel="noopener">зеркало</a></div>
+      </div>
+    </div>
+
+    <div class="win">
+      <div class="tb"><i></i><i></i><i></i><span>LOLLIPOP LAUNCHER</span></div>
+      <div class="bd">
+        <div class="side"><u></u><u></u><u class="on"></u><u></u><u></u></div>
+        <div class="main2">
+          <div class="h">Магазин</div>
+          <div class="s">Подписки, OverGame Client и Brilliant Visuals — за коины</div>
+          <div class="wallet">◎ <b>516</b> коинов на счету · тариф Pro</div>
+          <div class="plans">
+            <div class="pc"><div class="t">Free</div><div class="pr">0</div>
+              <div class="l"><span>ники</span><b>3</b></div><div class="l"><span>пати</span><b>4</b></div>
+              <div class="l"><span>друзья</span><b>10</b></div><div class="bt">твой тариф</div></div>
+            <div class="pc cur"><div class="t">Pro</div><div class="pr">159</div>
+              <div class="l"><span>ники</span><b>5</b></div><div class="l"><span>пати</span><b>7</b></div>
+              <div class="l"><span>друзья</span><b>15</b></div><div class="bt">продлить</div></div>
+            <div class="pc"><div class="t">LolliPop</div><div class="pr">359</div>
+              <div class="l"><span>ники</span><b>10</b></div><div class="l"><span>пати</span><b>∞</b></div>
+              <div class="l"><span>друзья</span><b>∞</b></div><div class="bt">купить</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <span>✓ Без рекламы в интерфейсе</span>
+    <span>✓ Java ставится сама</span>
+    <span>✓ Импорт старых сборок</span>
+    <span>✓ Обновление через установщик</span>
+  </div>
+
+  <section id="f">
+    <h2>Что внутри</h2>
+    <div class="cards">
+      <div class="c"><div class="ic">▤</div><b>Сборки</b><p>Профили под разные версии, перенос старых папок, запуск в один клик.</p></div>
+      <div class="c"><div class="ic">✚</div><b>Моды и шейдеры</b><p>Modrinth и CurseForge с проверкой загрузчика: Fabric не получит мод под NeoForge.</p></div>
+      <div class="c"><div class="ic">☺</div><b>Друзья и пати</b><p>Список друзей, пати по коду, лимиты по тарифу, приглашения в игру.</p></div>
+      <div class="c"><div class="ic">✉</div><b>Чат</b><p>Общий чат и личные сообщения, карточки сборок прямо в переписке.</p></div>
+      <div class="c"><div class="ic">◎</div><b>Магазин</b><p>OverGame Client, Brilliant Visuals и подписки за коины, пополнение через Telegram.</p></div>
+      <div class="c"><div class="ic">⌘</div><b>Языки</b><p>Русский и английский интерфейс, переключение на лету.</p></div>
+    </div>
+  </section>
+
+  <section id="n">
+    <h2>Что нового</h2>
+    <div class="news">
+      <div class="nlist">
+        <div class="nrow"><span class="tag">1.3.4</span><div><b>Магазин грузится всегда</b><p>Починили разбор ответа сервера: тарифы и товары больше не приходят пустыми.</p></div></div>
+        <div class="nrow"><span class="tag">1.3.3</span><div><b>Магазин — лента вниз</b><p>Подписки, OverGame и Brilliant идут друг за другом без вкладок.</p></div></div>
+        <div class="nrow"><span class="tag">1.3.2</span><div><b>Магазин ≠ сборки</b><p>Моды и шейдеры переехали в «Сборки», в магазине — подписки и клиенты.</p></div></div>
+        <div class="nrow"><span class="tag">1.3.0</span><div><b>Коины и подписки</b><p>Баланс, покупка тарифов и товаров, заявки на пополнение, админ-панель.</p></div></div>
+      </div>
+      <div class="plan" id="p">
+        <h3>Тарифы</h3>
+        <div class="prow"><span>Free</span><b>бесплатно</b></div>
+        <div class="prow"><span>Pro</span><b>159 / мес</b></div>
+        <div class="prow"><span>LolliPop</span><b>359 / мес</b></div>
+        <div class="prow"><span>OverGame Client</span><b>150 / 400 / 600</b></div>
+        <div class="prow"><span>Brilliant Visuals</span><b>100 / 400</b></div>
+        <p style="margin:12px 0 0;font-size:11.5px;color:#4d5b70">Покупка за коины. Пополнение:
+          <a href="https://t.me/lollipop_launch" target="_blank" rel="noopener">@lollipop_launch</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot">
+  <span>LolliPop Launcher v1.3.4 · Windows 10 / 11 x64</span><span class="grow"></span>
+  <span>Поддержка: <a href="https://t.me/lollipop_launch" target="_blank" rel="noopener">@lollipop_launch</a></span>
+</div></footer>
+
+<script>
+var b=document.getElementById('dl'),s=document.getElementById('st'),l=document.getElementById('lbl');
+b.addEventListener('click',function(){
+  s.classList.add('on');b.classList.add('done');l.textContent='ЗАГРУЗКА НАЧАЛАСЬ';
+  setTimeout(function(){b.classList.remove('done');l.textContent='СКАЧАТЬ ЕЩЁ РАЗ';},6000);
+});
+document.getElementById('copy').addEventListener('click',function(){
+  var t=document.getElementById('sha').textContent.trim(),btn=this;
+  if(navigator.clipboard)navigator.clipboard.writeText(t);
+  btn.textContent='скопировано';setTimeout(function(){btn.textContent='копировать';},1600);
+});
+</script>
+</body>
+</html>
